@@ -5389,11 +5389,12 @@ html[dir=ltr] .hmenuD #themeBtn::after,html[lang=en] .hmenuD #themeBtn::after{co
 
   var css=document.createElement('style');
   css.textContent =
-    '#demoBar{position:sticky;top:0;z-index:60;display:flex;gap:10px;align-items:center;flex-wrap:wrap;'+
-    'background:#fffbeb;color:#92400e;border-bottom:1px solid #fcd34d;padding:9px 14px;font-size:13px;font-weight:700}'+
-    '#demoBar .db-t{flex:1;min-width:180px}'+
+    '#demoBar{position:sticky;top:0;z-index:60;display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;'+
+    'background:#fffbeb;color:#92400e;border-bottom:1px solid #fcd34d;padding:7px 12px;font-size:12px;line-height:1.45;font-weight:700}'+
+    '#demoBar .db-t{flex:1 1 100%;min-width:0}'+
+    '#demoBar .db-b{display:flex;gap:8px;align-items:center;width:100%}'+
     '#demoBar button{border:1px solid #d97706;background:#fff;color:#92400e;border-radius:999px;'+
-    'padding:6px 14px;font:inherit;font-weight:800;cursor:pointer}'+
+    'padding:5px 12px;font:inherit;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap}'+
     '#demoBar button.danger{background:#b45309;color:#fff;border-color:#b45309}'+
     '#demoBar button.ghost{border-color:#fcd34d;background:transparent;font-weight:700}'+
     'body.dark #demoBar{background:#3b2f12;color:#fde68a;border-bottom-color:#7c5c12}'+
@@ -5409,14 +5410,16 @@ html[dir=ltr] .hmenuD #themeBtn::after,html[lang=en] .hmenuD #themeBtn::after{co
     bar.id='demoBar';
     var t=document.createElement('span');
     t.className='db-t';
-    t.textContent='وضع تجريبي: '+dStores+' متجر و'+dLaps+' جهاز للعرض بس، مش للبيع.';
+    t.textContent='وضع تجريبي: '+dStores+' متاجر و'+dLaps+' جهاز للعرض فقط — مش للبيع.';
     var b1=document.createElement('button');
     b1.className='danger'; b1.type='button'; b1.textContent='امسح البيانات التجريبية';
     b1.onclick=function(){ window.clearDemoData(); };
     var b2=document.createElement('button');
     b2.className='ghost'; b2.type='button'; b2.textContent='إخفاء الشريط';
     b2.onclick=function(){ S.demoBarHidden=true; save(); buildBar(); };
-    bar.appendChild(t); bar.appendChild(b1); bar.appendChild(b2);
+    var bx=document.createElement('div'); bx.className='db-b';
+    bx.appendChild(b1); bx.appendChild(b2);
+    bar.appendChild(t); bar.appendChild(bx);
     var host=document.querySelector('.hero')||document.body;
     if(host.parentNode===document.body) document.body.insertBefore(bar, document.body.firstChild);
     else document.body.insertBefore(bar, document.body.firstChild);
