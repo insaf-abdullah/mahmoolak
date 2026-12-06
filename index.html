@@ -2759,7 +2759,39 @@ const I18N = {"اطلب من المتجر": "Order from the store", "التقي�
 "📤 رفع جماعي بملف CSV": "📤 Bulk CSV upload",
 "📥 حمّل القالب الجاهز": "📥 Download the template",
 "📂 اختار ملف من جهازك": "📂 Choose a file from your device",
-"استيراد الأجهزة": "Import devices"};
+"استيراد الأجهزة": "Import devices",
+"رقم طلبك عند المنصة — احتفظ به، والمتجر ح يتواصل معاك قريب.": "Your order number at Mahmoolak. Keep it; the store will contact you soon.",
+"— في النسخة الحقيقية بوصلك برسالة SMS.": "In the real version this arrives by SMS.",
+"🧪 وضع العرض التجريبي: رمز التحقق هو": "🧪 Demo mode: the verification code is",
+"التأكد من وصول المبلغ فعلياً": "Confirm the money actually arrived",
+"تحقق وادخل": "Verify and sign in",
+"الإيميل الإداري": "Admin email",
+"الكود (6 أرقام من الإيميل)": "Code (6 digits from the email)",
+"🗂 سجل التدقيق (السيرفر)": "🗂 Audit log (server)",
+"نموذج تجريبي": "Demo",
+"📷 اختر صورة من جهازك": "📷 Choose an image from your device",
+"القائمة": "Menu",
+"امسح البيانات التجريبية": "Clear demo data",
+"إخفاء الشريط": "Hide bar",
+"إزالة": "Remove",
+"التالي": "Next",
+"🎬 فيديوهات تعليمية": "🎬 Tutorial videos",
+"شروحات قصيرة عشان تختار وتشتري وانت فاهم.": "Short guides so you can choose and buy with confidence.",
+"⬆️ ارفع لوقو متجرك (صورة فقط)": "⬆️ Upload your store logo (image only)",
+"PNG أو JPG أو WebP. بيتصغّر تلقائي (512px) ويتحفظ في متصفحك مع بيانات المتجر.": "PNG, JPG or WebP. Auto-resized (512px) and saved in your browser with the store data.",
+"🧪 نموذج تجريبي: البيانات بتنحفظ على جهازك بس. ما تستخدم كلمة مرور حقيقية ولا بيانات حقيقية.": "🧪 Demo: data is saved on your device only. Do not use a real password or real data.",
+"محمولك في مرحلة التجربة: الأجهزة والمتاجر اللي فيها وسم \"نموذج تجريبي\" للعرض بس، ومش للشراء. المتاجر الحقيقية بتنضم تدريجياً.": "Mahmoolak is in trial: devices and stores marked \"Demo\" are display only, not for sale. Real stores are joining gradually.",
+"اختر الولاية/المحافظة": "Choose the state / governorate",
+"أو الصق رابط صورة https://...": "Or paste an image link https://...",
+"مثال: اتصل بيه بكرة بعد الساعة 5": "e.g. Call them tomorrow after 5",
+"فاضي = ما في عرض": "Empty = no offer",
+"الصق محتوى الملف هنا أو اختار ملف...": "Paste the file content here or choose a file...",
+"بياناتك بتتشارك": "Your data is shared",
+"مع هذا المتجر فقط": "with this store only",
+"عشان يتواصل معاك. ما بنبيع بياناتك لأي جهة تانية.": "so they can contact you. We never sell your data to anyone else.",
+"التحويل اليدوي مرحلة انتقالية: راجعي وصول المبلغ فعلياً في حساب المنصة قبل الموافقة. الموافقة بتفعّل باقة المتجر سنة كاملة.": "Manual transfer is a transition step: confirm the money actually arrived before approving. Approval activates the store plan for a full year.",
+"الأعمدة بالترتيب:": "Columns in order:",
+"اختر الولاية": "Choose the state"};
 
 const I18N_PATS = [
  [/^📍 (.+) · (\d+) جهاز معروض$/,'📍 $1 · $2 laptops listed'],
@@ -2782,11 +2814,14 @@ const I18N_PATS = [
  [/^✅ فحص العرض: الخصم حقيقي مقارنة بمتوسط السوق - بتوفّر (.+)$/,'✅ Deal check: genuine discount vs the market average - you save $1'],
  [/^📍 (.+) · (\d+) جهاز معروض · 📅 انضم\s*$/,'📍 $1 · $2 laptops listed · 📅 joined '],
  [/^⭐ تجارب المشترين \((\d+)\)$/,'⭐ Buyer experiences ($1)'],
+ [/^الخطوة (\d+) من (\d+)$/,'Step $1 of $2'],
+ [/^وضع تجريبي: (\d+) متاجر و(\d+) جهاز للعرض فقط، مش للبيع\.$/,'Demo mode: $1 stores and $2 laptops, display only, not for sale.'],
  [/^🗓 (.+) · اقرأ المقال ←$/,'🗓 $1 · Read article ←'],
 ];
 function trStr(k){
   if(!/[\u0600-\u06FF]/.test(k)) return k;
   if(I18N[k]) return I18N[k];
+  if(typeof CITY_EN!=='undefined' && CITY_EN[k]) return CITY_EN[k];
   for(const [re,rep] of I18N_PATS){ if(re.test(k)) return k.replace(re,rep); }
   return k;
 }
@@ -5408,14 +5443,15 @@ html[dir=ltr] .hmenuD #themeBtn::after,html[lang=en] .hmenuD #themeBtn::after{co
     if(!dStores || S.demoBarHidden) return;
     var bar=document.createElement('div');
     bar.id='demoBar';
+    var EN=(typeof S!=='undefined'&&S&&S.lang==='en');
     var t=document.createElement('span');
     t.className='db-t';
-    t.textContent='وضع تجريبي: '+dStores+' متاجر و'+dLaps+' جهاز للعرض فقط، مش للبيع.';
+    t.textContent=EN ? ('Demo mode: '+dStores+' stores and '+dLaps+' laptops, display only, not for sale.') : ('وضع تجريبي: '+dStores+' متاجر و'+dLaps+' جهاز للعرض فقط، مش للبيع.');
     var b1=document.createElement('button');
-    b1.className='danger'; b1.type='button'; b1.textContent='امسح البيانات التجريبية';
+    b1.className='danger'; b1.type='button'; b1.textContent=EN ? 'Clear demo data' : 'امسح البيانات التجريبية';
     b1.onclick=function(){ window.clearDemoData(); };
     var b2=document.createElement('button');
-    b2.className='ghost'; b2.type='button'; b2.textContent='إخفاء الشريط';
+    b2.className='ghost'; b2.type='button'; b2.textContent=EN ? 'Hide bar' : 'إخفاء الشريط';
     b2.onclick=function(){ S.demoBarHidden=true; save(); buildBar(); };
     var bx=document.createElement('div'); bx.className='db-b';
     bx.appendChild(b1); bx.appendChild(b2);
