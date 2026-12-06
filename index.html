@@ -14,6 +14,17 @@
 <meta property="og:image" content="https://insaf-abdullah.github.io/mahmoolak/logo.png">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://insaf-abdullah.github.io/mahmoolak/logo.png">
+<link rel="canonical" href="https://insaf-abdullah.github.io/mahmoolak/">
+<meta property="og:url" content="https://insaf-abdullah.github.io/mahmoolak/">
+<meta property="og:site_name" content="محمولك">
+<meta property="og:locale" content="ar_SD">
+<meta property="og:locale:alternate" content="ar_EG">
+<meta name="twitter:title" content="محمولك | سوق اللابتوبات في السودان ومصر">
+<meta name="twitter:description" content="قارن المواصفات والأسعار بين متاجر لابتوبات موثقة، واطلب بثقة.">
+<meta name="robots" content="index,follow">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"محمولك","alternateName":"Mahmoolak","url":"https://insaf-abdullah.github.io/mahmoolak/","inLanguage":"ar","description":"سوق لابتوبات في السودان ومصر: مقارنة مواصفات وأسعار بين متاجر موثقة، وطلب بكود تتبع.","publisher":{"@type":"Organization","name":"محمولك","logo":"https://insaf-abdullah.github.io/mahmoolak/logo.png"}}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
@@ -5358,6 +5369,103 @@ html[dir=ltr] .hmenuD #themeBtn::after,html[lang=en] .hmenuD #themeBtn::after{co
   try{decorate();}catch(e){}
   setTimeout(function(){try{decorate();}catch(e){}},1500);
 })();
+</script>
+<script>
+/* v42.js — تحسين 2: وضع تجريبي منفصل + زر مسح البيانات التجريبية
+   ملاحظات:
+   - ما بنغيّر مفتاح التخزين 'labsouq_v7' ولا بنلمس أي حقل قديم.
+   - بنضيف حقول فقط: demoCleared, demoBarHidden.
+   - أي متجر/جهاز موسوم "نموذج تجريبي" هو بيانات عرض؛ الزر بيشيلها وبيخلي
+     اللي المستخدم عمله بنفسه. */
+(function(){
+  var DEMO_PREFIX='a0000000-0000-4000-8000-';
+  function isDemoStore(s){
+    if(!s) return false;
+    if(s._uuid) return String(s._uuid).indexOf(DEMO_PREFIX)===0;
+    return s.id<=5;
+  }
+  function demoIds(){ return S.stores.filter(isDemoStore).map(function(s){return s.id;}); }
+  function demoLaps(){ var ids=demoIds(); return S.laptops.filter(function(l){return ids.indexOf(l.storeId)>=0;}); }
+
+  var css=document.createElement('style');
+  css.textContent =
+    '#demoBar{position:sticky;top:0;z-index:60;display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;'+
+    'background:#fffbeb;color:#92400e;border-bottom:1px solid #fcd34d;padding:7px 12px;font-size:12px;line-height:1.45;font-weight:700}'+
+    '#demoBar .db-t{flex:1 1 100%;min-width:0}'+
+    '#demoBar .db-b{display:flex;gap:8px;align-items:center;width:100%}'+
+    '#demoBar button{border:1px solid #d97706;background:#fff;color:#92400e;border-radius:999px;'+
+    'padding:5px 12px;font:inherit;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap}'+
+    '#demoBar button.danger{background:#b45309;color:#fff;border-color:#b45309}'+
+    '#demoBar button.ghost{border-color:#fcd34d;background:transparent;font-weight:700}'+
+    'body.dark #demoBar{background:#3b2f12;color:#fde68a;border-bottom-color:#7c5c12}'+
+    'body.dark #demoBar button{background:#2a2416;color:#fde68a;border-color:#a16207}'+
+    'body.dark #demoBar button.danger{background:#b45309;color:#fff}';
+  document.head.appendChild(css);
+
+  function buildBar(){
+    var old=document.getElementById('demoBar'); if(old) old.remove();
+    var dStores=demoIds().length, dLaps=demoLaps().length;
+    if(!dStores || S.demoBarHidden) return;
+    var bar=document.createElement('div');
+    bar.id='demoBar';
+    var t=document.createElement('span');
+    t.className='db-t';
+    t.textContent='وضع تجريبي: '+dStores+' متاجر و'+dLaps+' جهاز للعرض فقط، مش للبيع.';
+    var b1=document.createElement('button');
+    b1.className='danger'; b1.type='button'; b1.textContent='امسح البيانات التجريبية';
+    b1.onclick=function(){ window.clearDemoData(); };
+    var b2=document.createElement('button');
+    b2.className='ghost'; b2.type='button'; b2.textContent='إخفاء الشريط';
+    b2.onclick=function(){ S.demoBarHidden=true; save(); buildBar(); };
+    var bx=document.createElement('div'); bx.className='db-b';
+    bx.appendChild(b1); bx.appendChild(b2);
+    bar.appendChild(t); bar.appendChild(bx);
+    var host=document.querySelector('.hero')||document.body;
+    if(host.parentNode===document.body) document.body.insertBefore(bar, document.body.firstChild);
+    else document.body.insertBefore(bar, document.body.firstChild);
+  }
+
+  window.clearDemoData=function(){
+    var dS=demoIds(), dL=demoLaps().map(function(l){return l.id;});
+    if(!dS.length){ toast('مافي بيانات تجريبية أصلًا'); return; }
+    if(!confirm('هنشيل '+dS.length+' متجر تجريبي و'+dL.length+' جهاز للعرض.\nاللي أضفته بنفسك ما بيتأثرش. نكمل؟')) return;
+    function strip(list){
+      if(!Array.isArray(list)) return list;
+      return list.filter(function(x){
+        if(!x) return false;
+        if(x.storeId!==undefined && dS.indexOf(x.storeId)>=0) return false;
+        if(x.laptopId!==undefined && dL.indexOf(x.laptopId)>=0) return false;
+        return true;
+      });
+    }
+    S.stores = S.stores.filter(function(s){ return dS.indexOf(s.id)<0; });
+    S.laptops = S.laptops.filter(function(l){ return dL.indexOf(l.id)<0; });
+    ['leads','orders','negs','wclaims','claims','disputes','reviews','requests'].forEach(function(k){
+      if(Array.isArray(S[k])) S[k]=strip(S[k]);
+    });
+    if(Array.isArray(S.compare)) S.compare=S.compare.filter(function(id){ return dL.indexOf(id)<0; });
+    if(dS.indexOf(S.currentStoreId)>=0) S.currentStoreId=null;
+    S.demoCleared=true;
+    save();
+    buildBar();
+    try{ renderShop(); }catch(e){}
+    try{ renderStore(); }catch(e){}
+    try{ updateMarketUI(); }catch(e){}
+    try{ if(typeof updateAccBtn==='function') updateAccBtn(); }catch(e){}
+    toast('✅ اتشالت البيانات التجريبية. المنصة هسه فيها اللي أنت أضفته بس');
+  };
+
+  function start(){
+    buildBar();
+    var _rs=window.renderShop;
+    if(typeof _rs==='function'){
+      window.renderShop=function(){ var r=_rs.apply(this,arguments); try{buildBar();}catch(e){} return r; };
+    }
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', start);
+  else start();
+})();
+
 </script>
 </body>
 </html>
