@@ -26,6 +26,8 @@
 {"@context":"https://schema.org","@type":"WebSite","name":"محمولك","alternateName":"Mahmoolak","url":"https://insaf-abdullah.github.io/mahmoolak/","inLanguage":"ar","description":"سوق لابتوبات في السودان ومصر: مقارنة مواصفات وأسعار بين متاجر موثقة، وطلب بكود تتبع.","publisher":{"@type":"Organization","name":"محمولك","logo":"https://insaf-abdullah.github.io/mahmoolak/logo.png"}}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -1307,7 +1309,7 @@ function renderShop(){
   document.getElementById('shopGrid').innerHTML=list.length?list.map(l=>{
     const st=storeOf(l),inCmp=S.compare.includes(l.id);
     return `<div class="lcard" tabindex="0">
-      <div class="img" onclick="openDetail(${l.id})">${l.img?`<img src="${esc(l.img)}" alt="">`:lapSVG(l)}
+      <div class="img" onclick="openDetail(${l.id})">${l.img?`<img loading="lazy" decoding="async" src="${esc(l.img)}" alt="">`:lapSVG(l)}
         <label class="cmp ${inCmp?'sel':''}" onclick="event.stopPropagation()"><input type="checkbox" ${inCmp?'checked':''} onchange="toggleCompare(${l.id},this)"> قارن</label>
       </div>
       <div class="body" onclick="openDetail(${l.id})">
@@ -1381,7 +1383,7 @@ function openCompare(){
     <p class="meta" style="margin-bottom:10px">الخانة الخضرا معناها الأفضل في الصف دا. الحكم النهائي من المواصفات والسعر مع بعض - ليس رأي تحريري.</p>
     <div style="margin-bottom:10px"><button class="mini" onclick="shareCompare()">${ic('link',14)} انسخ رابط المقارنة</button></div>
     <table class="cmp-table">
-      <tr><td></td>${ls.map(l=>`<th${l.id===bestOverall.id?' class="win"':''}><div class="pimg">${l.img?`<img src="${esc(l.img)}">`:lapSVG(l)}</div><div style="margin-top:6px">${esc(l.brand)} ${esc(l.model)}</div>${l.id===bestOverall.id?'<div class="fbadge bv" style="margin-top:4px">🏆 أفضل قيمة إجمالية</div>':''}</th>`).join('')}</tr>
+      <tr><td></td>${ls.map(l=>`<th${l.id===bestOverall.id?' class="win"':''}><div class="pimg">${l.img?`<img loading="lazy" decoding="async" src="${esc(l.img)}">`:lapSVG(l)}</div><div style="margin-top:6px">${esc(l.brand)} ${esc(l.model)}</div>${l.id===bestOverall.id?'<div class="fbadge bv" style="margin-top:4px">🏆 أفضل قيمة إجمالية</div>':''}</th>`).join('')}</tr>
       ${row2('السعر','الأقل هو الفائز',l=>`<td${win(l.price===bestPrice)}><b style="font-size:15px">${fmt(l.price)} ${(MARKETS[lapMkt(l)]||MARKETS[S.market||'SD']).cur}</b> <div class="sub-lbl">${usdM(l.price,lapMkt(l))}</div></td>`)}
       ${row('التقييم',l=>`<td${win(lapRating(l).avg===bestRating)}><span class="stars">${stars(lapRating(l).avg)}</span></td>`)}
       ${row2('الأداء','نقاط محسوبة من المعالج والرام والكارت',l=>`<td${win(perfScore(l)===bestPerf)}>${perfScore(l).toFixed(1)} نقاط</td>`)}
@@ -1566,7 +1568,7 @@ function runWizard(){
   el.innerHTML='<div class="qt" style="margin-bottom:10px">✨ أفضل ترشيحاتنا ليك:</div><div class="grid">'+scored.map(({l})=>{
     const st=storeOf(l);
     return `<div class="lcard" tabindex="0">
-      <div class="img" onclick="openDetail(${l.id})">${l.img?`<img src="${esc(l.img)}" alt="">`:lapSVG(l)}</div>
+      <div class="img" onclick="openDetail(${l.id})">${l.img?`<img loading="lazy" decoding="async" src="${esc(l.img)}" alt="">`:lapSVG(l)}</div>
       <div class="body">
         <h3>${esc(l.brand)} ${esc(l.model)}</h3>
         <div class="spec">${esc(l.cpu)} · ${esc(l.ram)} · ${esc(l.ssd)} · ${esc(l.gpu)}</div>
@@ -1588,7 +1590,7 @@ function renderDeals(){
   document.getElementById('dealsGrid').innerHTML=deals.length?deals.map(l=>{
     const st=storeOf(l),off=Math.round((1-l.price/l.deal.old)*100);
     return `<div class="lcard" tabindex="0">
-      <div class="img" onclick="openDetail(${l.id})">${l.img?`<img src="${esc(l.img)}" alt="">`:lapSVG(l)}<span class="dealbadge">-${off}%</span></div>
+      <div class="img" onclick="openDetail(${l.id})">${l.img?`<img loading="lazy" decoding="async" src="${esc(l.img)}" alt="">`:lapSVG(l)}<span class="dealbadge">-${off}%</span></div>
       <div class="body" onclick="openDetail(${l.id})">
         <h3>${esc(l.brand)} ${esc(l.model)}</h3>
         <div class="spec">${esc(l.cpu)} · ${esc(l.ram)} · ${esc(l.ssd)} · ${esc(l.gpu)}</div>
@@ -1724,7 +1726,7 @@ function openStoreProfile(id,keepSort){
         <option value="desc" ${storeSort==='desc'?'selected':''}>السعر: من الأعلى</option>
       </select></h4>
     <div class="grid" style="margin-top:14px">${laps.length?laps.map(l=>`
-      <div class="lcard" tabindex="0"><div class="img" onclick="closeModal('storeModal');openDetail(${l.id})">${l.img?`<img src="${esc(l.img)}" alt="">`:lapSVG(l)}</div>
+      <div class="lcard" tabindex="0"><div class="img" onclick="closeModal('storeModal');openDetail(${l.id})">${l.img?`<img loading="lazy" decoding="async" src="${esc(l.img)}" alt="">`:lapSVG(l)}</div>
       <div class="body"><h3>${esc(l.brand)} ${esc(l.model)}</h3>
       <div class="spec">${esc(l.cpu)} · ${esc(l.ram)} · ${esc(l.ssd)}</div>
       <div class="foot"><span class="price">${fmt(l.price)} <small>${cur()}</small></span>${orderBtn(l)}</div></div></div>`).join(''):'<div class="empty" style="grid-column:1/-1">لا أجهزة معروضة لسع</div>'}</div>
