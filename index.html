@@ -3536,7 +3536,7 @@ buildFilters();buildWizard();setTimeout(function(){renderShop();},280);renderMag
 /* ===== Supabase cloud sync — Mahmoolak free tier ===== */
 const SUPA_URL='https://txharmsbogkslpsihraq.supabase.co';
 const SUPA_KEY='sb_publishable_JdNcJQxYd8EP-EO8XOngGg_9sK5p_G3';
-const OWNER_EMAIL='ensafabdullah201927@gmail.com';
+/* دور المالك بيتحدد من جدول profiles على السيرفر، مش من المتصفح */
 let supa=null,supaUser=null,supaRole=null,storeUuidMap={},uuidStoreMap={};
 const STAFF_ROLES=['owner','moderator','support'];
 function isStaffSession(){return !!(supaUser&&supaRole&&STAFF_ROLES.indexOf(supaRole)>=0);}
@@ -3552,8 +3552,8 @@ function condToAr(c){return c==='used'?'مستعمل':'جديد';}
 async function cloudPull(){
   if(!supa)return false;
   try{
-    const rs=await supa.from('stores').select('*').order('created_at');
-    const rl=await supa.from('laptops').select('*').order('id');
+    const rs=await supa.from('public_stores').select('*').order('created_at');
+    const rl=await supa.from('public_laptops').select('*').order('id');
     if(rs.error||rl.error)throw (rs.error||rl.error);
     if(!rs.data.length||!rl.data.length)return false;
     const localPhones={};(S.stores||[]).forEach(x=>localPhones[x.name]=x.phone);
@@ -3660,11 +3660,6 @@ async function adminVerifyOtp(){
   try{
     const pr=await supa.from('profiles').select('role').eq('id',supaUser.id).maybeSingle();
     role=pr.data&&pr.data.role;
-    if(e===OWNER_EMAIL&&role!=='owner'){
-      if(!pr.data){await supa.from('profiles').insert({id:supaUser.id,role:'owner',display_name:'مالك المنصة'});}
-      else{await supa.from('profiles').update({role:'owner'}).eq('id',supaUser.id);}
-      role='owner';
-    }
   }catch(_){}
   if(!role||role==='buyer'){toast('🚫 الإيميل دا ما عنده صلاحية إدارة');try{await supa.auth.signOut();}catch(_){}supaUser=null;return;}
   supaRole=role;
@@ -5271,11 +5266,6 @@ html[dir=ltr] .hmenuD #themeBtn::after,html[lang=en] .hmenuD #themeBtn::after{co
     try{
       const pr=await supa.from('profiles').select('role').eq('id',user.id).maybeSingle();
       role=pr.data&&pr.data.role;
-      if(e===OWNER_EMAIL&&role!=='owner'){
-        if(!pr.data){await supa.from('profiles').insert({id:user.id,role:'owner',display_name:'مالك المنصة'});}
-        else{await supa.from('profiles').update({role:'owner'}).eq('id',user.id);}
-        role='owner';
-      }
     }catch(_){}
     if(!role||role==='buyer'){toast('🚫 الإيميل دا ما عنده صلاحية إدارة');try{await supa.auth.signOut();}catch(_){}supaUser=null;supaRole=null;return 'denied';}
     supaUser=user;supaRole=role;
