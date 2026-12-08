@@ -4571,7 +4571,7 @@ function i18nAudit(){
     window.__bridgeGot=1;try{if(pop)pop.close();}catch(e){}
     if(src&&typeof src==='object')offer(src);else show(en()?'The old link has no saved data.':'الرابط القديم ما فيه بيانات محفوظة.',[btn(en()?'OK':'تمام',false,close)]);
   });
-  setTimeout(ask,1800);
+  if((new URLSearchParams(location.search)).get('bridge')==='1')setTimeout(ask,1200);
 })();
 </script>
 <script>
